@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inruilen &amp; Swappen – Coen's</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A1628;
+      --blue:   #1E6FFF;
+      --blue2:  #0047CC;
+      --light:  #F5F8FF;
+      --gold:   #F5A623;
+      --white:  #FFFFFF;
+      --gray:   #6B7A99;
+      --card-bg:#EEF3FF;
+      --green:  #1FA971;
+      --red:    #E5484D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--white); letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: var(--blue); color: var(--white);
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--blue2); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 62vh;
+      background: linear-gradient(135deg, #060e1e 0%, #0d1f3c 40%, #0a2a5e 75%, #0A1628 100%);
+      display: flex; align-items: center;
+      padding: 140px 6% 70px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 75% 40%, rgba(30,111,255,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 40% at 15% 80%, rgba(245,166,35,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,166,35,0.16); border: 1px solid rgba(245,166,35,0.4);
+      color: var(--gold); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800; line-height: 1.12;
+      color: var(--white); letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      color: rgba(255,255,255,0.65); font-size: 1.05rem;
+      max-width: 560px; margin: 0 auto 34px; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 14px 30px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600; text-decoration: none;
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(30,111,255,0.4);
+    }
+    .btn-primary:hover { background: var(--blue2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(30,111,255,0.5); }
+    .btn-primary:disabled { background: #33415e; box-shadow: none; cursor: not-allowed; transform: none; }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      padding: 14px 28px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+
+    /* ── STEPS OVERVIEW ── */
+    .steps-overview {
+      padding: 70px 6% 20px;
+      background: var(--light);
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .step-card {
+      background: var(--white); border-radius: 18px; padding: 30px 26px;
+      border: 1.5px solid rgba(10,22,40,0.07); position: relative;
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .step-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { color: var(--gray); font-size: 0.88rem; }
+
+    /* ── CALCULATOR ── */
+    .calculator {
+      padding: 80px 6% 100px;
+      background: var(--light);
+    }
+    .calc-shell {
+      max-width: 900px; margin: 0 auto;
+      background: var(--white); border-radius: 24px;
+      border: 1.5px solid rgba(10,22,40,0.07);
+      box-shadow: 0 20px 60px rgba(10,22,40,0.06);
+      overflow: hidden;
+    }
+    .calc-progress {
+      display: flex; background: var(--navy); padding: 0;
+    }
+    .progress-step {
+      flex: 1; text-align: center; padding: 16px 8px;
+      font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.4);
+      border-bottom: 3px solid transparent; letter-spacing: 0.3px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .progress-step.active { color: var(--white); border-bottom-color: var(--gold); }
+    .progress-step.done { color: #7eb3ff; }
+    .calc-body { padding: 44px 44px 40px; }
+    .calc-panel { display: none; }
+    .calc-panel.visible { display: block; animation: fadein 0.35s ease; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+
+    .calc-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .calc-subtitle { color: var(--gray); font-size: 0.9rem; margin-bottom: 30px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+    .field select, .field input {
+      padding: 12px 14px; border-radius: 10px; border: 1.5px solid rgba(10,22,40,0.12);
+      font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--navy);
+      background: var(--white); transition: border-color 0.2s;
+    }
+    .field select:focus, .field input:focus { outline: none; border-color: var(--blue); }
+    .field select:disabled { background: #f3f5f9; color: #a3adc2; cursor: not-allowed; }
+
+    .condition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+    .condition-option {
+      border: 1.5px solid rgba(10,22,40,0.12); border-radius: 12px;
+      padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .condition-option:hover { border-color: var(--blue); }
+    .condition-option.selected { border-color: var(--blue); background: var(--card-bg); }
+    .condition-option h4 { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .condition-option p { font-size: 0.76rem; color: var(--gray); }
+
+    .value-preview {
+      margin-top: 24px; padding: 18px 20px; border-radius: 14px;
+      background: var(--card-bg); display: flex; align-items: center; justify-content: space-between;
+    }
+    .value-preview .vp-label { font-size: 0.82rem; color: var(--gray); font-weight: 600; }
+    .value-preview .vp-amount { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--blue2); }
+
+    .phone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 8px; }
+    .phone-option {
+      border: 1.5px solid rgba(10,22,40,0.12); border-radius: 14px;
+      padding: 18px; cursor: pointer; display: flex; align-items: center; gap: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .phone-option:hover { border-color: var(--blue); }
+    .phone-option.selected { border-color: var(--blue); background: var(--card-bg); }
+    .phone-icon-box {
+      width: 46px; height: 46px; border-radius: 12px; background: var(--card-bg);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .phone-option.selected .phone-icon-box { background: var(--white); }
+    .phone-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 3px; }
+    .phone-price { color: var(--gray); font-size: 0.8rem; }
+
+    .summary-box { background: var(--card-bg); border-radius: 16px; padding: 28px; margin-bottom: 26px; }
+    .summary-line { display: flex; justify-content: space-between; padding: 9px 0; font-size: 0.9rem; }
+    .summary-line.total { border-top: 1.5px solid rgba(10,22,40,0.12); margin-top: 8px; padding-top: 16px; font-weight: 800; font-size: 1.1rem; font-family: 'Syne', sans-serif; }
+    .summary-line span:first-child { color: var(--gray); }
+    .summary-line.total span:first-child { color: var(--navy); }
+    .summary-line .neg { color: var(--green); }
+
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .payment-option {
+      border: 1.5px solid rgba(10,22,40,0.12); border-radius: 14px; padding: 20px;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .payment-option:hover { border-color: var(--blue); }
+    .payment-option.selected { border-color: var(--blue); background: var(--card-bg); }
+    .payment-option h4 { font-family: 'Syne', sans-serif; font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+    .payment-option p { font-size: 0.8rem; color: var(--gray); }
+
+    .term-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .term-option {
+      text-align: center; border: 1.5px solid rgba(10,22,40,0.12); border-radius: 10px;
+      padding: 10px 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .term-option.selected { border-color: var(--blue); background: var(--card-bg); color: var(--blue2); }
+    #installmentDetail { display: none; margin-top: 18px; }
+    #installmentDetail.visible { display: block; }
+    .monthly-amount {
+      font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--blue2);
+    }
+
+    .calc-nav { display: flex; justify-content: space-between; margin-top: 32px; }
+    .calc-nav .spacer { flex: 1; }
+
+    .confirm-icon {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--card-bg);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      margin: 0 auto 20px;
+    }
+    .confirm-panel { text-align: center; }
+    .confirm-ref { display: inline-block; margin-top: 14px; background: var(--card-bg); padding: 8px 16px; border-radius: 8px; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--blue2); font-size: 0.9rem; }
+
+    .field-error { color: var(--red); font-size: 0.78rem; display: none; margin-top: -2px; }
+    .field.error select, .field.error input { border-color: var(--red); }
+    .field.error .field-error { display: block; }
+
+    /* ── ACCEPTED / TRUST ── */
+    .accepted {
+      padding: 90px 6%;
+      background: var(--white);
+    }
+    .section-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800; letter-spacing: -0.8px;
+      color: var(--navy); margin-bottom: 16px;
+    }
+    .section-sub { color: var(--gray); font-size: 1rem; max-width: 520px; line-height: 1.7; }
+    .section-header { margin-bottom: 48px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .trust-card { text-align: center; padding: 26px 16px; }
+    .trust-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .trust-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .trust-card p { color: var(--gray); font-size: 0.82rem; }
+
+    /* ── FAQ ── */
+    .faq { padding: 90px 6% 110px; background: var(--light); }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { background: var(--white); border: 1.5px solid rgba(10,22,40,0.07); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; cursor: pointer; font-weight: 700; font-size: 0.94rem;
+    }
+    .faq-q .chev { transition: transform 0.25s; color: var(--blue); font-size: 1.1rem; }
+    .faq-item.open .faq-q .chev { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 24px; }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+    .faq-a p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.6);
+      padding: 64px 6% 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; max-width: 1200px; margin: 0 auto 48px;
+    }
+    .footer-brand .nav-logo { font-size: 1.3rem; display: inline-block; margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.86rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white); font-weight: 700; font-size: 0.9rem;
+      margin-bottom: 18px; letter-spacing: 0.3px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,0.55); font-size: 0.85rem;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px;
+      font-size: 0.82rem; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-legal a { color: rgba(255,255,255,0.45); text-decoration: none; margin-left: 20px; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .steps-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .calc-body { padding: 32px 22px 30px; }
+      .field-row, .phone-grid, .payment-grid { grid-template-columns: 1fr; }
+      .term-grid { grid-template-columns: repeat(2, 1fr); }
+      .progress-step { font-size: 0.68rem; padding: 12px 4px; }
+    }
+    @media (max-width: 600px) {
+      .steps-grid, .trust-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .condition-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav>
+  <a href="index.html" class="nav-logo">Coen<span>'s</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#diensten">Diensten</a></li>
+    <li><a href="index.html#reparaties">Reparaties</a></li>
+    <li><a href="inruilen.html" class="active">Inruilen</a></li>
+    <li><a href="index.html#winkels">Winkels</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="index.html#winkels" class="nav-cta">Vind een winkel</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Inruilservice</div>
+    <h1>Oude telefoon inruilen voor <em>een nieuwe</em></h1>
+    <p class="hero-sub">
+      Lever uw huidige toestel in en betaal alleen het verschil — in één keer of gespreid in termijnen. Bereken direct de inruilwaarde en stel uw nieuwe toestel samen.
+    </p>
+    <div class="hero-actions">
+      <a href="#calculator" class="btn-primary">Start de inruilcheck</a>
+      <a href="index.html#winkels" class="btn-ghost">Liever in de winkel? →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STEPS OVERVIEW ══ -->
+<section class="steps-overview">
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Uw oude toestel</h3>
+      <p>Kies merk, model en conditie. U ziet direct een eerlijke inruilwaarde.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Uw nieuwe toestel</h3>
+      <p>Kies het toestel dat u wilt en zie meteen het te betalen verschil.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Betalen zoals het u uitkomt</h3>
+      <p>In één keer afrekenen of gespreid betalen over 6 tot 24 maanden.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALCULATOR ══ -->
+<section class="calculator" id="calculator">
+  <div class="calc-shell">
+    <div class="calc-progress">
+      <div class="progress-step active" data-step-label="1">1. Oude toestel</div>
+      <div class="progress-step" data-step-label="2">2. Nieuwe toestel</div>
+      <div class="progress-step" data-step-label="3">3. Betaling</div>
+      <div class="progress-step" data-step-label="4">4. Reservering</div>
+    </div>
+
+    <div class="calc-body">
+
+      <!-- STEP 1: OLD DEVICE -->
+      <div class="calc-panel visible" data-panel="1">
+        <div class="calc-title">Vertel ons over uw huidige toestel</div>
+        <div class="calc-subtitle">Wij berekenen direct een eerlijke inruilwaarde.</div>
+
+        <div class="field-row">
+          <div class="field" id="field-brand">
+            <label for="brandSelect">Merk</label>
+            <select id="brandSelect">
+              <option value="">Kies een merk…</option>
+            </select>
+            <span class="field-error">Kies een merk om verder te gaan.</span>
+          </div>
+          <div class="field" id="field-model">
+            <label for="modelSelect">Model</label>
+            <select id="modelSelect" disabled>
+              <option value="">Kies eerst een merk…</option>
+            </select>
+            <span class="field-error">Kies een model.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="field-storage">
+            <label for="storageSelect">Opslagcapaciteit</label>
+            <select id="storageSelect" disabled>
+              <option value="">Kies eerst een model…</option>
+            </select>
+            <span class="field-error">Kies de opslagcapaciteit.</span>
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <div class="field" id="field-condition">
+          <label>Conditie van het toestel</label>
+          <div class="condition-grid" id="conditionGrid"></div>
+          <span class="field-error">Kies de conditie van uw toestel.</span>
+        </div>
+
+        <div class="value-preview" id="tradeInPreview" style="display:none;">
+          <span class="vp-label">Geschatte inruilwaarde</span>
+          <span class="vp-amount" id="tradeInAmount">€ 0</span>
+        </div>
+
+        <div class="calc-nav">
+          <span class="spacer"></span>
+          <button class="btn-primary" id="toStep2">Volgende: nieuw toestel kiezen →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: NEW DEVICE -->
+      <div class="calc-panel" data-panel="2">
+        <div class="calc-title">Kies uw nieuwe toestel</div>
+        <div class="calc-subtitle">Alle huidige modellen, inclusief actuele adviesprijzen.</div>
+
+        <div class="phone-grid" id="newPhoneGrid"></div>
+        <span class="field-error" id="newPhoneError">Kies een nieuw toestel om verder te gaan.</span>
+
+        <div class="calc-nav">
+          <button class="btn-ghost" data-back="1">← Vorige</button>
+          <span class="spacer"></span>
+          <button class="btn-primary" id="toStep3">Volgende: betaling →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: PAYMENT -->
+      <div class="calc-panel" data-panel="3">
+        <div class="calc-title">Hoe wilt u het verschil betalen?</div>
+        <div class="calc-subtitle">U ziet hieronder precies wat u overhoudt of bijbetaalt.</div>
+
+        <div class="summary-box">
+          <div class="summary-line"><span>Nieuw toestel</span><span id="sumNewPhone">–</span></div>
+          <div class="summary-line"><span>Inruilwaarde oude toestel</span><span class="neg" id="sumTradeIn">– € 0</span></div>
+          <div class="summary-line total"><span>Te betalen</span><span id="sumTotal">€ 0</span></div>
+        </div>
+
+        <div class="payment-grid">
+          <div class="payment-option" data-payment="cash">
+            <h4>💶 In één keer betalen</h4>
+            <p>Reken het volledige verschil direct af bij inlevering van uw oude toestel.</p>
+          </div>
+          <div class="payment-option" data-payment="installment">
+            <h4>📅 Gespreid betalen</h4>
+            <p>Verdeel het bedrag over 6, 12, 18 of 24 maanden, zonder verrassingen.</p>
+          </div>
+        </div>
+
+        <div id="installmentDetail">
+          <label style="font-size:0.82rem;font-weight:600;">Looptijd</label>
+          <div class="term-grid">
+            <div class="term-option" data-term="6">6 mnd</div>
+            <div class="term-option" data-term="12">12 mnd</div>
+            <div class="term-option" data-term="18">18 mnd</div>
+            <div class="term-option" data-term="24">24 mnd</div>
+          </div>
+          <div class="value-preview" style="margin-top:18px;">
+            <span class="vp-label">Termijnbedrag per maand</span>
+            <span class="monthly-amount" id="monthlyAmount">€ 0</span>
+          </div>
+        </div>
+        <span class="field-error" id="paymentError">Kies een betaalmethode om verder te gaan.</span>
+
+        <div class="calc-nav">
+          <button class="btn-ghost" data-back="2">← Vorige</button>
+          <span class="spacer"></span>
+          <button class="btn-primary" id="toStep4">Volgende: reservering →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: RESERVATION -->
+      <div class="calc-panel" data-panel="4">
+        <div class="calc-title">Reserveer uw inruilafspraak</div>
+        <div class="calc-subtitle">Wij leggen uw aanbod 5 dagen vast in de winkel van uw keuze.</div>
+
+        <div class="field-row">
+          <div class="field" id="field-name">
+            <label for="nameInput">Volledige naam</label>
+            <input type="text" id="nameInput" placeholder="Bijv. Jan de Vries" />
+            <span class="field-error">Vul uw naam in.</span>
+          </div>
+          <div class="field" id="field-phone">
+            <label for="phoneInput">Telefoonnummer</label>
+            <input type="tel" id="phoneInput" placeholder="06 12345678" />
+            <span class="field-error">Vul een geldig telefoonnummer in.</span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field" id="field-email">
+            <label for="emailInput">E-mailadres</label>
+            <input type="email" id="emailInput" placeholder="naam@voorbeeld.nl" />
+            <span class="field-error">Vul een geldig e-mailadres in.</span>
+          </div>
+          <div class="field" id="field-store">
+            <label for="storeSelect">Winkel</label>
+            <select id="storeSelect">
+              <option value="">Kies een filiaal…</option>
+              <option value="Bergeijk">Bergeijk</option>
+              <option value="Bladel">Bladel</option>
+              <option value="Valkenswaard">Valkenswaard</option>
+            </select>
+            <span class="field-error">Kies een winkel.</span>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line"><span>Oud toestel</span><span id="finalOldPhone">–</span></div>
+          <div class="summary-line"><span>Nieuw toestel</span><span id="finalNewPhone">–</span></div>
+          <div class="summary-line"><span>Betaalmethode</span><span id="finalPayment">–</span></div>
+          <div class="summary-line total"><span>Totaal</span><span id="finalTotal">€ 0</span></div>
+        </div>
+
+        <div class="calc-nav">
+          <button class="btn-ghost" data-back="3">← Vorige</button>
+          <span class="spacer"></span>
+          <button class="btn-primary" id="submitReservation">Reservering bevestigen</button>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div class="calc-panel confirm-panel" data-panel="5">
+        <div class="confirm-icon">✅</div>
+        <div class="calc-title">Uw inruilafspraak is gereserveerd</div>
+        <div class="calc-subtitle" id="confirmText">Wij hebben uw aanvraag ontvangen en houden uw aanbod 5 dagen vast.</div>
+        <div class="confirm-ref" id="confirmRef">Referentie: —</div>
+        <div class="calc-nav" style="justify-content:center;margin-top:32px;">
+          <button class="btn-primary" id="restartCalc">Nieuwe inruil starten</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACCEPTED / TRUST ══ -->
+<section class="accepted">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <div class="section-tag" style="display:block;">Betrouwbaar &amp; transparant</div>
+      <h2 class="section-title">Waarom inruilen bij Coen's?</h2>
+      <p class="section-sub" style="margin:0 auto;">Al 25 jaar onafhankelijk telecomadvies — ook bij het inruilen van uw toestel.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">💯</div>
+        <h4>Eerlijke taxatie</h4>
+        <p>Vaste, transparante waardebepaling — geen verrassingen achteraf.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📱</div>
+        <h4>Alle merken</h4>
+        <p>Apple, Samsung, Google, OnePlus en meer worden ingenomen.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔒</div>
+        <h4>Data veilig gewist</h4>
+        <p>Uw oude toestel wordt volledig en veilig leeggemaakt.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📅</div>
+        <h4>0% rente opties</h4>
+        <p>Gespreid betalen zonder extra kosten, tot 24 maanden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-tag" style="display:block;">Veelgestelde vragen</div>
+      <h2 class="section-title">Alles over inruilen</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <div class="faq-q"><span>Wat als mijn toestel niet in de lijst staat?</span><span class="chev">+</span></div>
+        <div class="faq-a"><p>Kom gerust langs in een van onze winkels. Wij taxeren vrijwel elk merk en model persoonlijk, ook als het niet in de online calculator staat.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Hoe lang blijft mijn inruilwaarde geldig?</span><span class="chev">+</span></div>
+        <div class="faq-a"><p>Na het reserveren houden wij uw indicatieve aanbod 5 dagen vast. In de winkel controleren wij het toestel en bevestigen we het definitieve bedrag.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Kan de inruilwaarde hoger zijn dan het nieuwe toestel?</span><span class="chev">+</span></div>
+        <div class="faq-a"><p>Ja, dat kan gebeuren bij recente toestellen in goede staat. In dat geval verrekenen wij het verschil als tegoed of keren we het uit, in overleg met de winkel.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Zit er rente op gespreid betalen?</span><span class="chev">+</span></div>
+        <div class="faq-a"><p>Nee. Onze standaard betaaltermijnen van 6 tot 24 maanden zijn renteloos. U betaalt exact het verschil, verdeeld over het aantal maanden dat u kiest.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Moet ik mijn toestel resetten voordat ik langskom?</span><span class="chev">+</span></div>
+        <div class="faq-a"><p>Dat hoeft niet — ons team helpt u graag met het veilig overzetten van uw gegevens en het wissen van uw oude toestel in de winkel.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">Coen<span>'s</span></a>
+      <p>Uw onafhankelijke telecomspecialist in de regio. Al meer dan 25 jaar eerlijk advies, scherpe deals en vakkundige service.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="index.html#diensten">Telefoons</a></li>
+        <li><a href="index.html#diensten">Abonnementen</a></li>
+        <li><a href="index.html#reparaties">Reparaties</a></li>
+        <li><a href="inruilen.html">Inruilen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Winkels</h4>
+      <ul>
+        <li><a href="https://www.coens.nl/winkels/filiaal-bergeijk/">Bergeijk</a></li>
+        <li><a href="https://www.coens.nl/winkels/filiaal-bladel/">Bladel</a></li>
+        <li><a href="https://www.coens.nl/winkels/filiaal-valkenswaard/">Valkenswaard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="https://www.coens.nl/vacatures/">Vacatures</a></li>
+        <li><a href="https://www.coens.nl/contact/">Contact</a></li>
+        <li><a href="https://www.coens.nl/disclaimer/">Disclaimer</a></li>
+        <li><a href="https://www.coens.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Coen's – Uw onafhankelijke telecomspecialist</span>
+    <span class="footer-legal">
+      <a href="https://www.coens.nl/disclaimer/">Disclaimer</a>
+      <a href="https://www.coens.nl/algemene-voorwaarden/">Voorwaarden</a>
+      <a href="https://www.coens.nl/cookies/">Cookies</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── DATA: oude toestellen + inruilwaarden per opslag (basiswaarde bij conditie "zo goed als nieuw") ── */
+  const tradeInCatalog = {
+    apple: {
+      label: "Apple",
+      models: {
+        "iPhone 11": { 64: 90, 128: 100 },
+        "iPhone 12": { 64: 140, 128: 150, 256: 160 },
+        "iPhone 12 Pro": { 128: 190, 256: 205 },
+        "iPhone 13": { 128: 220, 256: 235 },
+        "iPhone 13 Pro": { 128: 280, 256: 300 },
+        "iPhone 14": { 128: 290, 256: 310 },
+        "iPhone 14 Pro": { 128: 380, 256: 400 },
+        "iPhone 15": { 128: 400, 256: 420 },
+        "iPhone 15 Pro": { 128: 520, 256: 550 },
+        "iPhone 16": { 128: 560, 256: 590 }
+      }
+    },
+    samsung: {
+      label: "Samsung",
+      models: {
+        "Galaxy A54": { 128: 110, 256: 120 },
+        "Galaxy A55": { 128: 140, 256: 150 },
+        "Galaxy S21": { 128: 100, 256: 110 },
+        "Galaxy S22": { 128: 150, 256: 165 },
+        "Galaxy S23": { 128: 220, 256: 240 },
+        "Galaxy S24": { 128: 320, 256: 340 },
+        "Galaxy S24 Ultra": { 256: 450, 512: 480 }
+      }
+    },
+    google: {
+      label: "Google",
+      models: {
+        "Pixel 7": { 128: 180, 256: 195 },
+        "Pixel 8": { 128: 260, 256: 280 },
+        "Pixel 8 Pro": { 128: 340, 256: 360 }
+      }
+    },
+    oneplus: {
+      label: "OnePlus",
+      models: {
+        "OnePlus 11": { 128: 180, 256: 200 },
+        "OnePlus 12": { 256: 260, 512: 280 }
+      }
+    }
+  };
+
+  const conditions = [
+    { id: "nieuw", multiplier: 1.0, title: "Zo goed als nieuw", desc: "Geen zichtbare gebruikssporen" },
+    { id: "licht", multiplier: 0.8, title: "Lichte gebruikssporen", desc: "Kleine krasjes, verder in orde" },
+    { id: "zichtbaar", multiplier: 0.55, title: "Zichtbare schade", desc: "Duidelijke krassen of deuk" },
+    { id: "defect", multiplier: 0.25, title: "Scherm-/behuizingsschade", desc: "Barst, deuk of niet volledig werkend" }
+  ];
+
+  /* ── DATA: nieuwe toestellen ── */
+  const newPhones = [
+    { id: "iphone16",     name: "iPhone 16 128GB",        price: 899,  icon: "📱" },
+    { id: "iphone16pro",  name: "iPhone 16 Pro 256GB",    price: 1329, icon: "📱" },
+    { id: "iphone15",     name: "iPhone 15 128GB",        price: 729,  icon: "📱" },
+    { id: "s24",          name: "Galaxy S24 128GB",       price: 799,  icon: "📱" },
+    { id: "s24ultra",     name: "Galaxy S24 Ultra 256GB", price: 1249, icon: "📱" },
+    { id: "a55",          name: "Galaxy A55 128GB",       price: 399,  icon: "📱" },
+    { id: "pixel8",       name: "Pixel 8 128GB",          price: 649,  icon: "📱" },
+    { id: "oneplus12",    name: "OnePlus 12 256GB",       price: 899,  icon: "📱" }
+  ];
+
+  /* ── STATE ── */
+  const state = {
+    brand: "", model: "", storage: "", condition: null,
+    tradeInValue: 0,
+    newPhone: null,
+    payment: null, term: null,
+    currentStep: 1
+  };
+
+  /* ── HELPERS ── */
+  const euro = (n) => "€ " + n.toLocaleString("nl-NL", { maximumFractionDigits: 0 });
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function showStep(n) {
+    $$(".calc-panel").forEach(p => p.classList.remove("visible"));
+    $(`.calc-panel[data-panel="${n}"]`).classList.add("visible");
+    $$(".progress-step").forEach((p, i) => {
+      p.classList.remove("active", "done");
+      if (i + 1 < n && n <= 4) p.classList.add("done");
+      if (i + 1 === n && n <= 4) p.classList.add("active");
+    });
+    state.currentStep = n;
+    $(".calc-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearError(fieldId) {
+    const f = $("#" + fieldId);
+    if (f) f.classList.remove("error");
+  }
+  function setError(fieldId) {
+    const f = $("#" + fieldId);
+    if (f) f.classList.add("error");
+  }
+
+  /* ── STEP 1: build brand/model/storage/condition ── */
+  const brandSelect = $("#brandSelect");
+  const modelSelect = $("#modelSelect");
+  const storageSelect = $("#storageSelect");
+  const conditionGrid = $("#conditionGrid");
+
+  Object.keys(tradeInCatalog).forEach(key => {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = tradeInCatalog[key].label;
+    brandSelect.appendChild(opt);
+  });
+
+  conditions.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "condition-option";
+    div.dataset.condition = c.id;
+    div.innerHTML = `<h4>${c.title}</h4><p>${c.desc}</p>`;
+    div.addEventListener("click", () => {
+      $$(".condition-option").forEach(el => el.classList.remove("selected"));
+      div.classList.add("selected");
+      state.condition = c;
+      clearError("field-condition");
+      updateTradeInPreview();
+    });
+    conditionGrid.appendChild(div);
+  });
+
+  brandSelect.addEventListener("change", () => {
+    state.brand = brandSelect.value;
+    state.model = ""; state.storage = "";
+    modelSelect.innerHTML = '<option value="">Kies een model…</option>';
+    storageSelect.innerHTML = '<option value="">Kies eerst een model…</option>';
+    storageSelect.disabled = true;
+    if (state.brand) {
+      clearError("field-brand");
+      Object.keys(tradeInCatalog[state.brand].models).forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m; opt.textContent = m;
+        modelSelect.appendChild(opt);
+      });
+      modelSelect.disabled = false;
+    } else {
+      modelSelect.disabled = true;
+    }
+    updateTradeInPreview();
+  });
+
+  modelSelect.addEventListener("change", () => {
+    state.model = modelSelect.value;
+    state.storage = "";
+    storageSelect.innerHTML = '<option value="">Kies opslagcapaciteit…</option>';
+    if (state.model) {
+      clearError("field-model");
+      const storages = tradeInCatalog[state.brand].models[state.model];
+      Object.keys(storages).forEach(gb => {
+        const opt = document.createElement("option");
+        opt.value = gb; opt.textContent = gb + " GB";
+        storageSelect.appendChild(opt);
+      });
+      storageSelect.disabled = false;
+    } else {
+      storageSelect.disabled = true;
+    }
+    updateTradeInPreview();
+  });
+
+  storageSelect.addEventListener("change", () => {
+    state.storage = storageSelect.value;
+    if (state.storage) clearError("field-storage");
+    updateTradeInPreview();
+  });
+
+  function updateTradeInPreview() {
+    const preview = $("#tradeInPreview");
+    if (state.brand && state.model && state.storage && state.condition) {
+      const base = tradeInCatalog[state.brand].models[state.model][state.storage];
+      state.tradeInValue = Math.round(base * state.condition.multiplier);
+      $("#tradeInAmount").textContent = euro(state.tradeInValue);
+      preview.style.display = "flex";
+    } else {
+      preview.style.display = "none";
+      state.tradeInValue = 0;
+    }
+  }
+
+  $("#toStep2").addEventListener("click", () => {
+    let ok = true;
+    if (!state.brand) { setError("field-brand"); ok = false; }
+    if (!state.model) { setError("field-model"); ok = false; }
+    if (!state.storage) { setError("field-storage"); ok = false; }
+    if (!state.condition) { setError("field-condition"); ok = false; }
+    if (!ok) return;
+    showStep(2);
+  });
+
+  /* ── STEP 2: new phone selection ── */
+  const newPhoneGrid = $("#newPhoneGrid");
+  newPhones.forEach(phone => {
+    const div = document.createElement("div");
+    div.className = "phone-option";
+    div.dataset.id = phone.id;
+    div.innerHTML = `
+      <div class="phone-icon-box">${phone.icon}</div>
+      <div>
+        <div class="phone-name">${phone.name}</div>
+        <div class="phone-price">${euro(phone.price)}</div>
+      </div>`;
+    div.addEventListener("click", () => {
+      $$(".phone-option").forEach(el => el.classList.remove("selected"));
+      div.classList.add("selected");
+      state.newPhone = phone;
+      $("#newPhoneError").style.display = "none";
+    });
+    newPhoneGrid.appendChild(div);
+  });
+
+  $("#toStep3").addEventListener("click", () => {
+    if (!state.newPhone) {
+      $("#newPhoneError").style.display = "block";
+      return;
+    }
+    updatePaymentSummary();
+    showStep(3);
+  });
+
+  /* ── STEP 3: payment ── */
+  function currentDifference() {
+    const diff = state.newPhone.price - state.tradeInValue;
+    return diff;
+  }
+
+  function updatePaymentSummary() {
+    $("#sumNewPhone").textContent = state.newPhone.name + " · " + euro(state.newPhone.price);
+    $("#sumTradeIn").textContent = "– " + euro(state.tradeInValue);
+    const diff = currentDifference();
+    if (diff >= 0) {
+      $("#sumTotal").textContent = euro(diff);
+    } else {
+      $("#sumTotal").textContent = "U ontvangt " + euro(Math.abs(diff)) + " tegoed";
+    }
+    updateMonthlyAmount();
+  }
+
+  $$(".payment-option").forEach(opt => {
+    opt.addEventListener("click", () => {
+      $$(".payment-option").forEach(el => el.classList.remove("selected"));
+      opt.classList.add("selected");
+      state.payment = opt.dataset.payment;
+      $("#paymentError").style.display = "none";
+      const detail = $("#installmentDetail");
+      if (state.payment === "installment") {
+        detail.classList.add("visible");
+        if (!state.term) {
+          state.term = 12;
+          $$(".term-option").forEach(t => t.classList.toggle("selected", t.dataset.term === "12"));
+        }
+      } else {
+        detail.classList.remove("visible");
+      }
+      updateMonthlyAmount();
+    });
+  });
+
+  $$(".term-option").forEach(t => {
+    t.addEventListener("click", () => {
+      $$(".term-option").forEach(el => el.classList.remove("selected"));
+      t.classList.add("selected");
+      state.term = parseInt(t.dataset.term, 10);
+      updateMonthlyAmount();
+    });
+  });
+
+  function updateMonthlyAmount() {
+    const diff = Math.max(currentDifference(), 0);
+    if (state.payment === "installment" && state.term) {
+      const monthly = diff / state.term;
+      $("#monthlyAmount").textContent = euro(Math.ceil(monthly)) + " / mnd";
+    }
+  }
+
+  $("#toStep4").addEventListener("click", () => {
+    if (!state.payment) {
+      $("#paymentError").style.display = "block";
+      return;
+    }
+    if (state.payment === "installment" && !state.term) {
+      state.term = 12;
+    }
+    fillFinalSummary();
+    showStep(4);
+  });
+
+  function fillFinalSummary() {
+    $("#finalOldPhone").textContent = `${state.model} (${state.storage}GB) · ${euro(state.tradeInValue)} inruilwaarde`;
+    $("#finalNewPhone").textContent = `${state.newPhone.name} · ${euro(state.newPhone.price)}`;
+    const diff = currentDifference();
+    if (state.payment === "cash") {
+      $("#finalPayment").textContent = "In één keer";
+      $("#finalTotal").textContent = diff >= 0 ? euro(diff) : "Tegoed " + euro(Math.abs(diff));
+    } else {
+      $("#finalPayment").textContent = `Gespreid, ${state.term} maanden`;
+      const monthly = Math.max(diff, 0) / state.term;
+      $("#finalTotal").textContent = euro(Math.ceil(monthly)) + " / mnd";
+    }
+  }
+
+  /* ── STEP 4: reservation form ── */
+  const nameInput = $("#nameInput");
+  const phoneInput = $("#phoneInput");
+  const emailInput = $("#emailInput");
+  const storeSelect = $("#storeSelect");
+
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isValidPhone(v) { return /^[0-9+\-\s()]{8,}$/.test(v); }
+
+  $("#submitReservation").addEventListener("click", () => {
+    let ok = true;
+    if (!nameInput.value.trim()) { setError("field-name"); ok = false; } else { clearError("field-name"); }
+    if (!isValidPhone(phoneInput.value.trim())) { setError("field-phone"); ok = false; } else { clearError("field-phone"); }
+    if (!isValidEmail(emailInput.value.trim())) { setError("field-email"); ok = false; } else { clearError("field-email"); }
+    if (!storeSelect.value) { setError("field-store"); ok = false; } else { clearError("field-store"); }
+    if (!ok) return;
+
+    const ref = "CI-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    $("#confirmRef").textContent = "Referentie: " + ref;
+    $("#confirmText").textContent =
+      `Bedankt, ${nameInput.value.trim()}! We houden uw aanbod van ${euro(state.tradeInValue)} inruilwaarde 5 dagen vast in filiaal ${storeSelect.value}. U ontvangt een bevestiging op ${emailInput.value.trim()}.`;
+    showStep(5);
+  });
+
+  /* back buttons */
+  $$("[data-back]").forEach(btn => {
+    btn.addEventListener("click", () => showStep(parseInt(btn.dataset.back, 10)));
+  });
+
+  /* restart */
+  $("#restartCalc").addEventListener("click", () => {
+    state.brand = ""; state.model = ""; state.storage = ""; state.condition = null;
+    state.tradeInValue = 0; state.newPhone = null; state.payment = null; state.term = null;
+
+    brandSelect.value = "";
+    modelSelect.innerHTML = '<option value="">Kies eerst een merk…</option>'; modelSelect.disabled = true;
+    storageSelect.innerHTML = '<option value="">Kies eerst een model…</option>'; storageSelect.disabled = true;
+    $$(".condition-option").forEach(el => el.classList.remove("selected"));
+    $("#tradeInPreview").style.display = "none";
+    $$(".phone-option").forEach(el => el.classList.remove("selected"));
+    $$(".payment-option").forEach(el => el.classList.remove("selected"));
+    $$(".term-option").forEach(el => el.classList.remove("selected"));
+    $("#installmentDetail").classList.remove("visible");
+    nameInput.value = ""; phoneInput.value = ""; emailInput.value = ""; storeSelect.value = "";
+    ["field-name", "field-phone", "field-email", "field-store", "field-brand", "field-model", "field-storage", "field-condition"]
+      .forEach(clearError);
+
+    showStep(1);
+  });
+
+  /* ── FAQ ACCORDION ── */
+  $$(".faq-item").forEach(item => {
+    $(".faq-q", item).addEventListener("click", () => {
+      const wasOpen = item.classList.contains("open");
+      $$(".faq-item").forEach(i => i.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./logo.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coen's – Uw onafhankelijke telecomspecialist</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0A1628;
+      --blue: #1E6FFF;
+      --blue2: #0047CC;
+      --light: #F5F8FF;
+      --gold: #F5A623;
+      --white: #FFFFFF;
+      --gray: #6B7A99;
+      --card-bg: #EEF3FF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--blue2);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #060e1e 0%, #0d1f3c 40%, #0a2a5e 75%, #0A1628 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(30, 111, 255, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 40% at 20% 80%, rgba(245, 166, 35, 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 111, 255, 0.18);
+      border: 1px solid rgba(30, 111, 255, 0.35);
+      color: #7eb3ff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7eb3ff;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 1.05rem;
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(30, 111, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(30, 111, 255, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-num span {
+      color: var(--gold);
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    /* hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .phone-mockup {
+      width: 220px;
+      height: 440px;
+      background: linear-gradient(160deg, #1a2a4a 0%, #0d1a32 100%);
+      border-radius: 36px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 18px;
+      width: 70px;
+      height: 22px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+    }
+
+    .phone-screen-content {
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .phone-icon {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .phone-brand {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .phone-tag {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+
+    .phone-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(30, 111, 255, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* floating cards */
+    .float-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 16px;
+      z-index: 3;
+      animation: float2 5s ease-in-out infinite;
+    }
+
+    .float-card.left {
+      left: -40px;
+      top: 20%;
+      animation-delay: -1s;
+    }
+
+    .float-card.right {
+      right: -30px;
+      bottom: 25%;
+      animation-delay: -2.5s;
+    }
+
+    @keyframes float2 {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .fc-label {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.68rem;
+      margin-bottom: 4px;
+    }
+
+    .fc-value {
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .fc-value.gold {
+      color: var(--gold);
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 100px 6%;
+      background: var(--light);
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 30px;
+      border: 1.5px solid rgba(10, 22, 40, 0.07);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(10, 22, 40, 0.1);
+      border-color: var(--blue);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .service-link:hover {
+      gap: 10px;
+    }
+
+    /* ── WHY US ── */
+    .why {
+      padding: 100px 6%;
+      background: var(--white);
+    }
+
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-visual {
+      background: linear-gradient(135deg, #0A1628 0%, #0d2a5c 100%);
+      border-radius: 24px;
+      padding: 50px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-visual::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 111, 255, 0.2) 0%, transparent 70%);
+    }
+
+    .why-fact {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-fact:last-child {
+      margin-bottom: 0;
+    }
+
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 80px;
+    }
+
+    .why-fact-text h4 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .why-fact-text p {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .why-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(10, 22, 40, 0.07);
+    }
+
+    .why-list li:last-child {
+      border-bottom: none;
+    }
+
+    .why-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-list h4 {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .why-list p {
+      color: var(--gray);
+      font-size: 0.86rem;
+    }
+
+    /* ── LOCATIONS ── */
+    .locations {
+      padding: 100px 6%;
+      background: var(--navy);
+    }
+
+    .locations .section-title {
+      color: var(--white);
+    }
+
+    .locations .section-sub {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .locations .section-tag {
+      color: var(--gold);
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .loc-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 36px 30px;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .loc-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-4px);
+    }
+
+    .loc-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .loc-card h3 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .loc-card p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .loc-detail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .loc-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: rgba(30, 111, 255, 0.2);
+      border: 1px solid rgba(30, 111, 255, 0.4);
+      color: #7eb3ff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .loc-btn:hover {
+      background: rgba(30, 111, 255, 0.35);
+    }
+
+    /* ── REPAIR BANNER ── */
+    .repair-banner {
+      padding: 80px 6%;
+      background: linear-gradient(135deg, #0d1f3c 0%, #0a2a5e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .repair-banner::after {
+      content: '🔧';
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 8rem;
+      opacity: 0.08;
+    }
+
+    .repair-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .repair-inner h2 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      max-width: 520px;
+    }
+
+    .repair-inner h2 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .repair-inner p {
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 10px;
+      font-size: 0.95rem;
+      max-width: 400px;
+    }
+
+    .repair-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 100px 6%;
+      background: var(--light);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      border: 1.5px solid rgba(10, 22, 40, 0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(10, 22, 40, 0.08);
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .testi-text {
+      color: var(--navy);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .testi-name {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.88rem;
+    }
+
+    .testi-loc {
+      color: var(--gray);
+      font-size: 0.78rem;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 100px 6%;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .cta-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0A1628 0%, #0a2a5e 100%);
+      border-radius: 28px;
+      padding: 64px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(30, 111, 255, 0.2) 0%, transparent 60%);
+    }
+
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1rem;
+      margin-bottom: 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 64px 6% 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand .nav-logo {
+      font-size: 1.3rem;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul a {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 28px;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-legal a {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+
+      .hero-grid,
+      .why-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .services-grid,
+      .locations-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .repair-inner {
+        flex-direction: column;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .services-grid,
+      .locations-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .cta-box {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ NAVIGATION ══ -->
+  <nav>
+    <a href="#" class="nav-logo">Coen<span>'s</span></a>
+    <ul class="nav-links">
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#reparaties">Reparaties</a></li>
+      <li><a href="inruilen.html">Inruilen</a></li>
+      <li><a href="#winkels">Winkels</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#vacatures">Vacatures</a></li>
+    </ul>
+    <a href="#winkels" class="nav-cta">Vind een winkel</a>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Al meer dan 25 jaar telecomspecialist</div>
+        <h1>Telefoon, abonnement &amp; <em>meer</em> — zonder gedoe</h1>
+        <p class="hero-sub">
+          Coen's is uw onafhankelijke telecomspecialist in de regio. Eerlijk advies, scherpe deals, en drie winkels
+          dicht bij u in de buurt.
+        </p>
+        <div class="hero-actions">
+          <a href="#diensten" class="btn-primary">Bekijk onze diensten</a>
+          <a href="#winkels" class="btn-ghost">Onze winkels →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">25<span>+</span></div>
+            <div class="stat-label">Jaar ervaring</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Filialen</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span>100%</span></div>
+            <div class="stat-label">Onafhankelijk advies</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-glow"></div>
+        <div class="float-card left">
+          <div class="fc-label">Status reparatie</div>
+          <div class="fc-value gold">✓ Klaar voor afhalen</div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-content">
+            <span class="phone-icon">📱</span>
+            <div class="phone-brand">Coen's</div>
+            <div class="phone-tag">Telecom &amp; More</div>
+          </div>
+        </div>
+        <div class="float-card right">
+          <div class="fc-label">Nieuw aanbod</div>
+          <div class="fc-value">iPhone 16 · Nu beschikbaar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section class="services" id="diensten">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-header">
+        <div class="section-tag">Wat wij bieden</div>
+        <h2 class="section-title">Alles voor uw toestel,<br>op één plek</h2>
+        <p class="section-sub">Van nieuw abonnement tot hoesje — wij helpen u verder.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📲</div>
+          <h3>Nieuwe telefoon</h3>
+          <p>Groot aanbod van de nieuwste smartphones van topmerken als Apple, Samsung, en meer. Onze adviseurs helpen u
+            kiezen zonder verborgen agenda.</p>
+          <a href="#" class="service-link">Bekijk aanbod ›</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <h3>Abonnementen</h3>
+          <p>Particulier of zakelijk — wij vergelijken alle providers en vinden het abonnement dat echt bij u past.
+            Afsluiten of verlengen kan direct bij ons.</p>
+          <a href="#" class="service-link">Abonnement berekenen ›</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Reparaties</h3>
+          <p>Gebarsten scherm, slechte accu of vochtschade? Onze technici repareren snel en vakkundig, vaak nog dezelfde
+            dag opgehaald.</p>
+          <a href="#reparaties" class="service-link">Meer over reparaties ›</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔄</div>
+          <h3>Inruilen &amp; swappen</h3>
+          <p>Lever uw oude toestel in en betaal alleen het verschil met een nieuw toestel — in één keer of gespreid in
+            termijnen.</p>
+          <a href="inruilen.html" class="service-link">Bereken inruilwaarde ›</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎧</div>
+          <h3>Accessoires</h3>
+          <p>Hoesjes, screenprotectors, opladers, autohouders en gadgets voor vrijwel elk toestel. Breed assortiment van
+            diverse A-merken.</p>
+          <a href="#" class="service-link">Bekijk accessoires ›</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <h3>Zakelijke telefonie</h3>
+          <p>Meerdere toestellen, bundelbeheer of zakelijke abonnementen? Wij ontzorgen uw bedrijf van A tot Z op
+            telecomgebied.</p>
+          <a href="#" class="service-link">Zakelijk contact ›</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHY COEN'S ══ -->
+  <section class="why">
+    <div class="why-inner">
+      <div>
+        <div class="section-tag">Waarom Coen's?</div>
+        <h2 class="section-title">Onafhankelijk advies dat écht bij u past</h2>
+        <p class="section-sub" style="margin-bottom:0">Wij zijn niet gebonden aan één provider. Dat betekent dat wij
+          altijd kijken naar wat het beste voor ú is — niet wat de meeste commissie oplevert.</p>
+        <ul class="why-list">
+          <li>
+            <span class="why-check">✓</span>
+            <div>
+              <h4>Geen verkoopdruk</h4>
+              <p>Onze adviseurs worden niet gestuurd op provisie. U krijgt eerlijk advies, altijd.</p>
+            </div>
+          </li>
+          <li>
+            <span class="why-check">✓</span>
+            <div>
+              <h4>Alle grote providers</h4>
+              <p>KPN, T-Mobile, Vodafone, Odido — we hebben toegang tot alle aanbieders en vergelijken voor u.</p>
+            </div>
+          </li>
+          <li>
+            <span class="why-check">✓</span>
+            <div>
+              <h4>Snelle reparaties</h4>
+              <p>Veelvoorkomende reparaties zijn vaak dezelfde dag of zelfs binnen een uur klaar.</p>
+            </div>
+          </li>
+          <li>
+            <span class="why-check">✓</span>
+            <div>
+              <h4>Dicht in de buurt</h4>
+              <p>Met filialen in Bergeijk, Bladel en Valkenswaard bent u altijd vlak bij een Coen's winkel.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual">
+        <div class="why-fact">
+          <div class="why-num">25+</div>
+          <div class="why-fact-text">
+            <h4>Jaar in de telecom</h4>
+            <p>We hebben de branche zien veranderen van eerste mobiele telefoons tot de 5G-revolutie van vandaag.</p>
+          </div>
+        </div>
+        <div class="why-fact">
+          <div class="why-num">3</div>
+          <div class="why-fact-text">
+            <h4>Vertrouwde filialen</h4>
+            <p>Bergeijk, Bladel en Valkenswaard — elk met deskundig personeel dat u bij naam kent.</p>
+          </div>
+        </div>
+        <div class="why-fact">
+          <div class="why-num">100%</div>
+          <div class="why-fact-text">
+            <h4>Onafhankelijk</h4>
+            <p>Gebonden aan geen enkele provider — wij kiezen altijd de beste optie voor de klant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LOCATIONS ══ -->
+  <section class="locations" id="winkels">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-header">
+        <div class="section-tag">Onze winkels</div>
+        <h2 class="section-title">Drie filialen, altijd dichtbij</h2>
+        <p class="section-sub">Kom langs — ons team staat klaar om u te helpen, inclusief kopje koffie.</p>
+      </div>
+      <div class="locations-grid">
+        <div class="loc-card">
+          <span class="loc-icon">📍</span>
+          <h3>Bergeijk</h3>
+          <p>Het hart van onze telecomspecialisten in de gemeente Bergeijk. Ruim assortiment en persoonlijke service.
+          </p>
+          <div class="loc-detail">🕐 Ma–Za: 09:00–17:30</div>
+          <div class="loc-detail">📞 Bel voor openingstijden</div>
+          <a href="https://www.coens.nl/winkels/filiaal-bergeijk/" class="loc-btn" target="_blank">Bekijk filiaal →</a>
+        </div>
+        <div class="loc-card">
+          <span class="loc-icon">📍</span>
+          <h3>Bladel</h3>
+          <p>Centraal gelegen filiaal in Bladel. Toplocatie voor alle telecomvragen van particulieren en zakelijke
+            klanten.</p>
+          <div class="loc-detail">🕐 Ma–Za: 09:00–17:30</div>
+          <div class="loc-detail">📞 Bel voor openingstijden</div>
+          <a href="https://www.coens.nl/winkels/filiaal-bladel/" class="loc-btn" target="_blank">Bekijk filiaal →</a>
+        </div>
+        <div class="loc-card">
+          <span class="loc-icon">📍</span>
+          <h3>Valkenswaard</h3>
+          <p>Ons nieuwste filiaal in Valkenswaard, met alle diensten onder één dak en vriendelijk personeel.</p>
+          <div class="loc-detail">🕐 Ma–Za: 09:00–17:30</div>
+          <div class="loc-detail">📞 Bel voor openingstijden</div>
+          <a href="https://www.coens.nl/winkels/filiaal-valkenswaard/" class="loc-btn" target="_blank">Bekijk filiaal
+            →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ REPAIR BANNER ══ -->
+  <section class="repair-banner" id="reparaties">
+    <div class="repair-inner">
+      <div>
+        <h2>Scherm gebarsten?<br><em>Wij lossen het op.</em></h2>
+        <p>Vakkundige reparaties voor vrijwel alle merken en modellen. Vaak dezelfde dag klaar — zonder afspraak.</p>
+        <div class="repair-actions">
+          <a href="https://www.coens.nl/reparaties/" class="btn-primary" target="_blank">Meer over reparaties</a>
+          <a href="#winkels" class="btn-ghost">Vind een filiaal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-header">
+        <div class="section-tag">Klanten aan het woord</div>
+        <h2 class="section-title">Waarom klanten bij ons terugkomen</h2>
+        <p class="section-sub">Al 25 jaar bouwen wij aan vertrouwen in de regio.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Echt geweldige service. Ze namen de tijd om mijn situatie te begrijpen en adviseerden
+            mij een abonnement dat veel goedkoper was dan ik zelf had gekozen."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👨</div>
+            <div>
+              <div class="testi-name">Mark V.</div>
+              <div class="testi-loc">Bergeijk</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Mijn scherm was 's ochtends gebarsten en 's middags was het al gerepareerd. Geweldige,
+            snelle service en een vriendelijk team!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩</div>
+            <div>
+              <div class="testi-name">Lisanne B.</div>
+              <div class="testi-loc">Bladel</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Al jaren klant bij Coen's in Valkenswaard. Ze kennen me bij naam, denken altijd mee en
+            drukken je nooit iets op. Vertrouwen in een winkel is tegenwoordig zeldzaam."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👴</div>
+            <div>
+              <div class="testi-name">Henk J.</div>
+              <div class="testi-loc">Valkenswaard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="cta-section" id="contact">
+    <div class="cta-box">
+      <h2>Klaar om langs te komen?</h2>
+      <p>Vind uw dichtstbijzijnde Coen's winkel en laat ons voor u zorgen — van advies tot aftersales.</p>
+      <div class="cta-btns">
+        <a href="#winkels" class="btn-primary">Vind een winkel</a>
+        <a href="https://www.coens.nl/contact/" class="btn-ghost" target="_blank">Stuur een bericht</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Coen<span>'s</span></a>
+        <p>Uw onafhankelijke telecomspecialist in de regio. Al meer dan 25 jaar eerlijk advies, scherpe deals en
+          vakkundige service.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="#">Telefoons</a></li>
+          <li><a href="#">Abonnementen</a></li>
+          <li><a href="https://www.coens.nl/reparaties/">Reparaties</a></li>
+          <li><a href="inruilen.html">Inruilen</a></li>
+          <li><a href="#">Accessoires</a></li>
+          <li><a href="#">Zakelijk</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Winkels</h4>
+        <ul>
+          <li><a href="https://www.coens.nl/winkels/filiaal-bergeijk/">Bergeijk</a></li>
+          <li><a href="https://www.coens.nl/winkels/filiaal-bladel/">Bladel</a></li>
+          <li><a href="https://www.coens.nl/winkels/filiaal-valkenswaard/">Valkenswaard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" id="vacatures">
+        <h4>Bedrijf</h4>
+        <ul>
+          <li><a href="https://www.coens.nl/vacatures/">Vacatures</a></li>
+          <li><a href="https://www.coens.nl/contact/">Contact</a></li>
+          <li><a href="https://www.coens.nl/disclaimer/">Disclaimer</a></li>
+          <li><a href="https://www.coens.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li>
+          <li><a href="https://www.coens.nl/cookies/">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Coen's – Uw onafhankelijke telecomspecialist</span>
+      <span class="footer-legal">
+        <a href="https://www.coens.nl/disclaimer/">Disclaimer</a>
+        <a href="https://www.coens.nl/algemene-voorwaarden/">Voorwaarden</a>
+        <a href="https://www.coens.nl/cookies/">Cookies</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+
+</html>
